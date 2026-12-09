@@ -1,6 +1,7 @@
 {
   "domain": "meteochile_cl",
   "name": "MeteoChile",
+  "after_dependencies": ["frontend", "http"],
   "codeowners": ["@joasssko"],
   "config_flow": true,
   "dependencies": [],
@@ -10,5 +11,5 @@
   "issue_tracker": "https://github.com/joasssko/meteochile/issues",
   "loggers": ["custom_components.meteochile_cl"],
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

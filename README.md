@@ -38,6 +38,26 @@ Usa los archivos públicos del sitio de la DMC: `pronostico.js`, `condicionactua
 
 La configuración se hace en tres pasos: región, ciudad y estaciones. Se sugiere la estación de aeródromo más cercana. Puedes cambiar las estaciones después en **Configurar**.
 
+## Tarjeta para el panel
+
+La integración trae su propia tarjeta, `custom:meteochile-card`, y la carga sola: no hay que agregar recursos de Lovelace. Aparece como **MeteoChile** al agregar una tarjeta y tiene editor visual.
+
+Muestra la condición actual (de la estación EMA vinculada o del aeródromo), los datos actuales (humedad, viento, ráfaga, presión, UV y lluvia), los cuatro momentos del día (madrugada, mañana, tarde y noche) y el pronóstico diario o de día y noche, con un selector para cambiar entre ambos.
+
+```yaml
+type: custom:meteochile-card
+entity: weather.santiago_centro
+rain_entity: sensor.quinta_normal_lluvia_24_h   # opcional
+layout: full            # full o compact
+forecast_type: daily    # daily o twice_daily
+forecast_days: 7
+show_details: true
+show_periods: true
+show_forecast: true
+```
+
+Si después de actualizar la integración ves la versión anterior de la tarjeta, recarga la página sin caché.
+
 ## Instalación con HACS (HomeAssistant Marketplace)
 
 1. En HACS (HomeAssistant Marketplace), abre el menú ⋮ y elige **Repositorios personalizados**.

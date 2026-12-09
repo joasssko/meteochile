@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from homeassistant.components.weather import (
@@ -28,12 +28,13 @@ from homeassistant.util.unit_conversion import SpeedConverter
 
 from . import CityRuntime, MeteoChileConfigEntry, get_station_coordinator
 from .conditions import icon_to_condition, worst
-from .const import ATTRIBUTION, DOMAIN, MANUFACTURER
+from .const import ATTRIBUTION, DOMAIN, MANUFACTURER, OBSERVATION_STATIONS
 from .coordinator import PublicCoordinator, StationCoordinator, StationData
 from .parser import CityForecast, DayForecast, Observation
 
 # Indexes of the four periods of a forecast day.
 MADRUGADA, MANANA, TARDE, NOCHE = range(4)
+PERIOD_KEYS = ("madrugada", "manana", "tarde", "noche")
 
 
 async def async_setup_entry(
@@ -230,8 +231,17 @@ class MeteoChileWeather(CoordinatorEntity[PublicCoordinator], WeatherEntity):
         if city:
             attrs["rest_of_day"] = city.rest_of_day_text
             attrs["forecast_issued"] = city.issued
+            if (periods := self._day_periods(city)) is not None:
+                attrs["day_periods"] = periods
+        data = self.coordinator.data
+        uv = data.uv.get(self._runtime.city_id) if data else None
+        if uv is not None and uv.date == dt_util.now().date().isoformat():
+            attrs["uv_category"] = uv.category
         if observation := self._observation:
             attrs["observation_station"] = observation.code
+            attrs["observation_station_name"] = OBSERVATION_STATIONS.get(
+                observation.code, observation.code
+            )
             attrs["observation_time"] = observation.time
             attrs["observation_description"] = observation.description
         if station := self._station:
@@ -240,6 +250,25 @@ class MeteoChileWeather(CoordinatorEntity[PublicCoordinator], WeatherEntity):
                 station.measured_at.isoformat() if station.measured_at else None
             )
         return attrs
+
+    def _day_periods(self, city: CityForecast) -> dict[str, Any] | None:
+        """The four periods of today (or the first forecast day still ahead)."""
+        base = self._base(city).date()
+        today = dt_util.now().date()
+        for offset, day in enumerate(city.days):
+            when: date = base + timedelta(days=offset)
+            if when < today or len(day.icons) < 4:
+                continue
+            return {
+                "date": when.isoformat(),
+                "temp_max": day.temp_max,
+                "temp_min": day.temp_min,
+                "periods": [
+                    {"period": key, "condition": _period(day, idx), "text": _text(day, idx)}
+                    for idx, key in enumerate(PERIOD_KEYS)
+                ],
+            }
+        return None
 
     # ------------------------------------------------------------ forecast
 

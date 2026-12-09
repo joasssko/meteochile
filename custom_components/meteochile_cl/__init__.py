@@ -7,6 +7,10 @@ from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
+
+from .card import async_register_card
 
 from .const import (
     CONF_CITY_ID,
@@ -23,6 +27,8 @@ STATION_PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
 CITY_PLATFORMS: list[Platform] = [Platform.WEATHER, Platform.SENSOR]
 
 _PUBLIC = "public"
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 @dataclass(slots=True)
@@ -56,6 +62,12 @@ def get_station_coordinator(hass: HomeAssistant, entry_id: str | None) -> Statio
         return None
     runtime = getattr(entry, "runtime_data", None)
     return runtime if isinstance(runtime, StationCoordinator) else None
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the Lovelace card once, when Home Assistant loads the integration."""
+    await async_register_card(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: MeteoChileConfigEntry) -> bool:
