@@ -1,0 +1,184 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MeteoChile",
+        "description": "What do you want to add?",
+        "menu_options": {
+          "station": "Automatic station (needs a Climatología account)",
+          "city": "Forecast city (no account needed)"
+        }
+      },
+      "station": {
+        "title": "Automatic weather station",
+        "description": "Data from the EMA network of the Chilean weather service. Get your email and token at climatologia.meteochile.gob.cl.",
+        "data": {
+          "station_id": "Station ID",
+          "email": "Email",
+          "token": "API token"
+        },
+        "data_description": {
+          "station_id": "National code of the station, for example 330020 (Quinta Normal).",
+          "token": "Personal token of your Climatología account."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update credentials",
+        "description": "The station {station} needs a valid email and token.",
+        "data": {
+          "email": "Email",
+          "token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Change credentials",
+        "description": "The station {station} needs a valid email and token.",
+        "data": {
+          "email": "Email",
+          "token": "API token"
+        }
+      },
+      "city": {
+        "title": "Forecast city",
+        "data": {
+          "region": "Region"
+        }
+      },
+      "city_select": {
+        "title": "Forecast city",
+        "data": {
+          "city_id": "City"
+        }
+      },
+      "city_station": {
+        "title": "Current conditions",
+        "description": "Where the current conditions for {city} come from. The automatic station (added before) is used first; otherwise the hourly observation of the aerodrome station.",
+        "data": {
+          "observation_station": "Observation station (hourly, no account)",
+          "linked_station": "Automatic station (EMA)"
+        },
+        "data_description": {
+          "observation_station": "Aerodrome station with hourly observations. The nearest one is suggested.",
+          "linked_station": "Optional. A station already added to this integration, with data every minute."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid email or token",
+      "invalid_station": "Station not found or without data. Check the station ID.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "cannot_connect": "Failed to connect",
+      "reauth_successful": "Credentials updated",
+      "reconfigure_successful": "Credentials updated",
+      "reconfigure_city": "Cities have nothing to reconfigure: use Configure to change their stations."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Update interval",
+          "observation_station": "Observation station (hourly, no account)",
+          "linked_station": "Automatic station (EMA)"
+        },
+        "data_description": {
+          "observation_station": "Aerodrome station with hourly observations. The nearest one is suggested.",
+          "linked_station": "Optional. A station already added to this integration, with data every minute."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "dew_point": {
+        "name": "Dew point"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "pressure_sea_level": {
+        "name": "Sea level pressure"
+      },
+      "pressure_station": {
+        "name": "Station pressure"
+      },
+      "wind_speed": {
+        "name": "Wind speed"
+      },
+      "wind_direction": {
+        "name": "Wind direction"
+      },
+      "wind_gust": {
+        "name": "Wind gust"
+      },
+      "wind_gust_max_today": {
+        "name": "Max wind gust today"
+      },
+      "solar_radiation": {
+        "name": "Solar radiation"
+      },
+      "rain_1h": {
+        "name": "Rain last hour"
+      },
+      "rain_24h": {
+        "name": "Rain last 24 hours"
+      },
+      "rain_72h": {
+        "name": "Rain last 72 hours"
+      },
+      "rain_pluviometric_day": {
+        "name": "Rain pluviometric day"
+      },
+      "temperature_max_today": {
+        "name": "Max temperature today"
+      },
+      "temperature_min_today": {
+        "name": "Min temperature today"
+      },
+      "temperature_max_6h": {
+        "name": "Max temperature 6 hours"
+      },
+      "temperature_min_6h": {
+        "name": "Min temperature 6 hours"
+      },
+      "last_measurement": {
+        "name": "Last measurement"
+      },
+      "delay": {
+        "name": "Data delay"
+      },
+      "uv_index": {
+        "name": "UV index"
+      },
+      "rest_of_day": {
+        "name": "Rest of the day"
+      },
+      "forecast_issued": {
+        "name": "Forecast issued"
+      },
+      "uv_category": {
+        "name": "UV level",
+        "state": {
+          "low": "Low",
+          "moderate": "Moderate",
+          "high": "High",
+          "very_high": "Very high",
+          "extreme": "Extreme"
+        }
+      }
+    },
+    "binary_sensor": {
+      "station_problem": {
+        "name": "Station problem"
+      }
+    }
+  }
+}

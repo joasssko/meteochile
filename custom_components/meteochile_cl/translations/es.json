@@ -1,0 +1,184 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MeteoChile",
+        "description": "¿Qué quieres agregar?",
+        "menu_options": {
+          "station": "Estación automática (requiere cuenta de Climatología)",
+          "city": "Ciudad con pronóstico (sin cuenta)"
+        }
+      },
+      "station": {
+        "title": "Estación meteorológica automática",
+        "description": "Datos de la red EMA de la Dirección Meteorológica de Chile. Obtén tu email y token en climatologia.meteochile.gob.cl.",
+        "data": {
+          "station_id": "ID de estación",
+          "email": "Email",
+          "token": "Token de la API"
+        },
+        "data_description": {
+          "station_id": "Código nacional de la estación, por ejemplo 330020 (Quinta Normal).",
+          "token": "Token personal de tu cuenta de Climatología."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Actualizar credenciales",
+        "description": "La estación {station} necesita un email y token válidos.",
+        "data": {
+          "email": "Email",
+          "token": "Token de la API"
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar credenciales",
+        "description": "La estación {station} necesita un email y token válidos.",
+        "data": {
+          "email": "Email",
+          "token": "Token de la API"
+        }
+      },
+      "city": {
+        "title": "Ciudad del pronóstico",
+        "data": {
+          "region": "Región"
+        }
+      },
+      "city_select": {
+        "title": "Ciudad del pronóstico",
+        "data": {
+          "city_id": "Ciudad"
+        }
+      },
+      "city_station": {
+        "title": "Condiciones actuales",
+        "description": "De dónde salen las condiciones actuales de {city}. Se usa primero la estación automática (agregada antes) y, si no hay, la observación horaria de la estación de aeródromo.",
+        "data": {
+          "observation_station": "Estación de observación (horaria, sin cuenta)",
+          "linked_station": "Estación automática (EMA)"
+        },
+        "data_description": {
+          "observation_station": "Estación de aeródromo con observación cada hora. Se sugiere la más cercana.",
+          "linked_station": "Opcional. Una estación ya agregada en esta integración, con datos cada minuto."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar",
+      "invalid_auth": "Email o token inválidos",
+      "invalid_station": "No se encontró la estación o no tiene datos. Revisa el ID de estación.",
+      "unknown": "Error inesperado"
+    },
+    "abort": {
+      "already_configured": "Ya está configurada",
+      "cannot_connect": "No se pudo conectar",
+      "reauth_successful": "Credenciales actualizadas",
+      "reconfigure_successful": "Credenciales actualizadas",
+      "reconfigure_city": "Las ciudades no tienen nada que reconfigurar: usa Configurar para cambiar sus estaciones."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones",
+        "data": {
+          "scan_interval": "Intervalo de actualización",
+          "observation_station": "Estación de observación (horaria, sin cuenta)",
+          "linked_station": "Estación automática (EMA)"
+        },
+        "data_description": {
+          "observation_station": "Estación de aeródromo con observación cada hora. Se sugiere la más cercana.",
+          "linked_station": "Opcional. Una estación ya agregada en esta integración, con datos cada minuto."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperatura"
+      },
+      "dew_point": {
+        "name": "Punto de rocío"
+      },
+      "humidity": {
+        "name": "Humedad"
+      },
+      "pressure_sea_level": {
+        "name": "Presión a nivel del mar"
+      },
+      "pressure_station": {
+        "name": "Presión de estación"
+      },
+      "wind_speed": {
+        "name": "Velocidad del viento"
+      },
+      "wind_direction": {
+        "name": "Dirección del viento"
+      },
+      "wind_gust": {
+        "name": "Ráfaga"
+      },
+      "wind_gust_max_today": {
+        "name": "Ráfaga máxima de hoy"
+      },
+      "solar_radiation": {
+        "name": "Radiación solar"
+      },
+      "rain_1h": {
+        "name": "Lluvia última hora"
+      },
+      "rain_24h": {
+        "name": "Lluvia últimas 24 horas"
+      },
+      "rain_72h": {
+        "name": "Lluvia últimas 72 horas"
+      },
+      "rain_pluviometric_day": {
+        "name": "Lluvia día pluviométrico"
+      },
+      "temperature_max_today": {
+        "name": "Temperatura máxima de hoy"
+      },
+      "temperature_min_today": {
+        "name": "Temperatura mínima de hoy"
+      },
+      "temperature_max_6h": {
+        "name": "Temperatura máxima 6 horas"
+      },
+      "temperature_min_6h": {
+        "name": "Temperatura mínima 6 horas"
+      },
+      "last_measurement": {
+        "name": "Última medición"
+      },
+      "delay": {
+        "name": "Atraso de los datos"
+      },
+      "uv_index": {
+        "name": "Índice UV"
+      },
+      "rest_of_day": {
+        "name": "Resto del día"
+      },
+      "forecast_issued": {
+        "name": "Emisión del pronóstico"
+      },
+      "uv_category": {
+        "name": "Nivel UV",
+        "state": {
+          "low": "Bajo",
+          "moderate": "Moderado",
+          "high": "Alto",
+          "very_high": "Muy alto",
+          "extreme": "Extremo"
+        }
+      }
+    },
+    "binary_sensor": {
+      "station_problem": {
+        "name": "Problema en la estación"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "meteochile_cl",
+  "name": "MeteoChile",
+  "codeowners": ["@joasssko"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/joasssko/meteochile",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/joasssko/meteochile/issues",
+  "loggers": ["custom_components.meteochile_cl"],
+  "requirements": [],
+  "version": "0.1.0"
+}
